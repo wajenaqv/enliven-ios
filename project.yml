@@ -1,0 +1,34 @@
+# Enliven for iPhone. Generate the Xcode project with:  xcodegen
+name: Enliven
+options:
+  bundleIdPrefix: com.wajenaqv
+  deploymentTarget:
+    iOS: "26.0"
+packages:
+  EnlivenKit:
+    path: Packages/EnlivenKit
+targets:
+  Enliven:
+    type: application
+    platform: iOS
+    sources: [Enliven]
+    dependencies:
+      - package: EnlivenKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wajenaqv.enliven.ios
+        PRODUCT_NAME: Enliven
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Enliven
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.photography
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: Enliven adds the Live Photos it makes to your Photos library.
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
