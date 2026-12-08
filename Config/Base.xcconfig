@@ -1,0 +1,10 @@
+// Settings shared by everyone who builds Enliven. Your own signing settings go in Local.xcconfig
+// (copy Local.example.xcconfig); it isn't committed.
+
+// Defaults, so the project opens and builds for the Simulator without Local.xcconfig.
+DEVELOPMENT_TEAM =
+BUNDLE_ID_PREFIX = com.example
+
+#include? "Local.xcconfig"
+
+PRODUCT_BUNDLE_IDENTIFIER = $(BUNDLE_ID_PREFIX).enliven.ios

@@ -22,6 +22,7 @@
 		40CBE663915F632F3272E49A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		53AD7BD2CEEA39B9D84DA848 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		64242DC3F5883136A429CA12 /* JoinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinView.swift; sourceTree = "<group>"; };
+		88728C18AA1F3B2BD75BBD4F /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		908124EBE2A0DD1525BABA4A /* EnlivenPhoneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnlivenPhoneApp.swift; sourceTree = "<group>"; };
 		9D492CB7CE0029658772843A /* EnlivenKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = EnlivenKit; path = Packages/EnlivenKit; sourceTree = SOURCE_ROOT; };
 		F99B1F39DACFFDDB97948352 /* Enliven.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Enliven.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -60,9 +61,18 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		B28C0931AF8662C01524759B /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				88728C18AA1F3B2BD75BBD4F /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
 		B2917DC10CFDE501048FC790 = {
 			isa = PBXGroup;
 			children = (
+				B28C0931AF8662C01524759B /* Config */,
 				5098A316D2164028D9809187 /* Enliven */,
 				E4E1120E9163C0F8796ED144 /* Packages */,
 				66DBBF6927C00C47708A087D /* Products */,
@@ -110,6 +120,7 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					1277A2285902405406D843ED = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -284,6 +295,7 @@
 		};
 		7B3853207225AA4BAB07F55B /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 88728C18AA1F3B2BD75BBD4F /* Base.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -302,7 +314,6 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.wajenaqv.enliven.ios;
 				PRODUCT_NAME = Enliven;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -312,6 +323,7 @@
 		};
 		80BB074C31884DC7EB69FF38 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 88728C18AA1F3B2BD75BBD4F /* Base.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -330,7 +342,6 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.wajenaqv.enliven.ios;
 				PRODUCT_NAME = Enliven;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;

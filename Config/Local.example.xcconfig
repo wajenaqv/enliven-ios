@@ -1,0 +1,10 @@
+// Copy this file to Local.xcconfig (in this folder) and fill in your own values. Local.xcconfig
+// isn't committed, so your team stays on your Mac.
+
+// Your Team ID: Xcode → Settings → Accounts → your Apple account → the team's ID, or
+// developer.apple.com → Account → Membership. A free Personal Team works.
+DEVELOPMENT_TEAM = ABCDE12345
+
+// Something that is yours, in reverse-domain form. The app's bundle ID becomes
+// <prefix>.enliven.ios, and Apple lets only one account register each bundle ID.
+BUNDLE_ID_PREFIX = com.yourname
