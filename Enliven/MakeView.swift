@@ -7,6 +7,7 @@ struct MakeView: View {
     @StateObject private var maker = Maker()
     @State private var item: PhotosPickerItem?
     @State private var importing = false
+    @State private var choosingPhoto = false
 
     var body: some View {
         NavigationStack {
@@ -22,7 +23,11 @@ struct MakeView: View {
                 }
             }
             .toolbarTitleDisplayMode(.inline)
-            .onChange(of: item) { _, new in Task { await maker.pick(new) } }
+            .photosPicker(isPresented: $choosingPhoto, selection: $item, matching: .videos, preferredItemEncoding: .current)
+            .onChange(of: item) { _, new in
+                guard let new else { return }
+                Task { await maker.pick(new); item = nil }   // nil again, so picking the same video again works
+            }
             #if DEBUG
             // For testing without taps: launch with  -EnlivenTest <video path>  to open it and add it,
             // or  -EnlivenOpen <video path>  to only open it.
@@ -75,9 +80,9 @@ struct MakeView: View {
 
     private func pickMenu<L: View>(@ViewBuilder label: () -> L) -> some View {
         Menu {
-            PhotosPicker(selection: $item, matching: .videos, preferredItemEncoding: .current) {
-                Label("From Photos", systemImage: "photo.on.rectangle")
-            }
+            // A PhotosPicker placed inside a Menu never opens (the menu closes first), so the menu
+            // item only asks for the picker, which .photosPicker below presents.
+            Button { choosingPhoto = true } label: { Label("From Photos", systemImage: "photo.on.rectangle") }
             Button { importing = true } label: { Label("From Files", systemImage: "folder") }
         } label: { label() }
     }
